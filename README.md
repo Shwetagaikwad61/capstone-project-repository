@@ -1,0 +1,56 @@
+# Zomato Order Intelligence Platform
+
+This capstone uses synthetic food-delivery data. Part A cleans the raw orders, creates repeatable training and test splits, and audits delivery times and cancellations.
+
+## Reproduce Part A
+
+Use Python 3.12. Run these commands from the project folder with your virtual environment active.
+
+```powershell
+python -m pip install -r requirements.txt
+python data/generate_data.py
+python -m scripts.partA_clean_and_audit
+```
+
+The generator prints `orders.csv rows: 12400 | unique order_id: 12000 | duplicates: 400`. The audit prints `All cleaning checks passed. Cleaned rows: 11960` and writes `reports/partA_data_audit.md`.
+
+## Data dictionary
+
+### `data/orders.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `order_id` | Unique order identifier before duplicate rows are added. |
+| `customer_id` | Joins to `customers.csv`. |
+| `restaurant_id` | Joins to `restaurants.csv`. |
+| `order_ts` | Order timestamp in `YYYY-MM-DD HH:MM` or `DD/MM/YYYY HH:MM` format. |
+| `city` | Delivery city. Raw values can contain extra spaces, inconsistent case, or the spelling `Bangalore`. |
+| `items` | Number of items in the order. |
+| `order_value_inr` | Order value in Indian rupees. Some raw values appear as text such as `INR 1,240`. |
+| `distance_km` | Delivery distance in kilometres. |
+| `prep_time_min` | Kitchen preparation time in minutes. |
+| `rider_load` | Orders already assigned to the rider. |
+| `weather` | `clear`, `rain`, `heavy_rain`, or `NA` for missing weather. |
+| `payment_mode` | Payment method used for the order. |
+| `promo_used` | Whether a promotion was used, encoded as 0 or 1. |
+| `delivery_time_min` | Actual delivery time in minutes. This is the ETA model target. |
+| `cancelled` | Whether the order was cancelled, encoded as 0 or 1. This is the cancellation model target. |
+| `refund_issued` | Whether a refund was issued, encoded as 0 or 1. Recorded after the order outcome. |
+
+### Other generated files
+
+| File | Contents |
+| --- | --- |
+| `restaurants.csv` | `restaurant_id`, `cuisine`, `rating`, `avg_prep_min`, and `price_tier` from 1 to 3. |
+| `customers.csv` | `customer_id`, `city`, `monthly_orders`, `avg_order_value_inr`, `promo_share`, and `late_night_share`. |
+| `interactions.csv` | `user_id`, `restaurant_id`, and `rating` from 1 to 5. The rating panel uses its own user IDs. |
+| `tickets.csv` | `ticket_id`, `text`, and `category` for each support ticket. |
+| `help_center.json` | Fictional policy documents with `doc_id` and `text`. |
+| `golden_set.json` | Evaluation questions with `question` and `expected_doc_id`. |
+| `anomaly_truth.csv` | `order_id` values for orders with injected abnormal baskets. Used to score anomaly detectors in Part C. |
+
+### Part A outputs
+
+- `train.csv` and `test.csv` contain the cleaned orders and the `is_value_outlier` flag. They retain missing values for the modelling pipelines.
+- `train_imputed.csv` and `test_imputed.csv` fill missing values using statistics calculated from the training set.
+- `reports/partA_data_audit.md` contains the cleaning log, summary tables, and statistical results.
