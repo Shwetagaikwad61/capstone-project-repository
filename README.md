@@ -73,3 +73,13 @@ python -m scripts.partB_cancel_risk
 ```
 
 The script compares five cancellation models using stratified cross-validation, chooses a decision threshold by business cost, and writes `reports/partB_cancel_risk.md`, `models/cancel_pipeline.joblib`, and `models/cancel_threshold.json`.
+
+## Reproduce Part B Stage 3
+
+After running Stage 2, run this from the project folder with the virtual environment active:
+
+```powershell
+python -m scripts.partB_neural_challenger
+```
+
+The script trains the neural challenger on CPU, checks the saved weights, and compares it with XGBoost. It writes `reports/partB_neural_challenger.md` and `models/cancel_mlp.pt`.
