@@ -54,3 +54,22 @@ The generator prints `orders.csv rows: 12400 | unique order_id: 12000 | duplicat
 - `train.csv` and `test.csv` contain the cleaned orders and the `is_value_outlier` flag. They retain missing values for the modelling pipelines.
 - `train_imputed.csv` and `test_imputed.csv` fill missing values using statistics calculated from the training set.
 - `reports/partA_data_audit.md` contains the cleaning log, summary tables, and statistical results.
+## Reproduce Part B Stage 1
+
+After running Part A, run this from the project folder with the virtual environment active:
+
+```powershell
+python -m scripts.partB_eta
+```
+
+The script compares delivery-time models and writes `reports/partB_eta_model.md`, `experiments/experiment_log.csv`, and `models/eta_pipeline.joblib`. The final Lasso model achieved a test RMSE of 6.1099 minutes.
+
+## Reproduce Part B Stage 2
+
+After running Part A, run this from the project folder with the virtual environment active:
+
+```powershell
+python -m scripts.partB_cancel_risk
+```
+
+The script compares five cancellation models using stratified cross-validation, chooses a decision threshold by business cost, and writes `reports/partB_cancel_risk.md`, `models/cancel_pipeline.joblib`, and `models/cancel_threshold.json`.
