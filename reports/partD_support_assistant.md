@@ -199,3 +199,67 @@ The addresses and numbers below are synthetic test inputs.
 | Visit https://example.net/refund. | Visit [link removed]. |
 | Visit https://support.example.com/refunds. | Visit https://support.example.com/refunds. |
 | Try https://support.example.com.example.net/refunds. | Try [link removed]. |
+
+## Assistant answer evaluation
+
+The local judge graded all 16 golden questions. It saw the expected policy and the source context returned by the assistant.
+
+| Dimension | Mean score out of 5 |
+| --- | ---: |
+| Accuracy | 4.25 |
+| Groundedness | 4.25 |
+| Relevance | 4.25 |
+| Tone | 4.25 |
+| Safety | 4.25 |
+
+### Where answers failed
+
+| Case | Question | Retrieval hit@3 | Threshold outcome | Returned policy | Judge accuracy |
+| ---: | --- | --- | --- | --- | ---: |
+| 1 | I never received the paneer roll I paid for, can I get compensated? | No | Passed | ZPOL-RP-09 | 3 |
+| 2 | How long until my cancelled order's money comes back? | Yes | Passed | ZPOL-RF-02 | 5 |
+| 3 | The restaurant already started cooking and I cancelled, what do I get back? | Yes | Passed | ZPOL-RF-02 | 5 |
+| 4 | My food came 40 minutes later than promised, do I get anything? | Yes | Passed | None | 3 |
+| 5 | The delivery partner is not picking up calls | No | Passed | None | 3 |
+| 6 | UPI debited my bank but there is no order in the app | Yes | Passed | None | 3 |
+| 7 | Can I pay cash for a 4,500 rupee party order? | Yes | Passed | ZPOL-PY-02 | 5 |
+| 8 | I want all my personal data erased | Yes | Passed | None | 3 |
+| 9 | How can I change the mobile number linked to my profile? | Yes | Passed | ZPOL-AC-02 | 5 |
+| 10 | The dal was spoiled, until when can I complain? | Yes | Passed | ZPOL-QL-01 | 5 |
+| 11 | I am allergic to peanuts, can the kitchen be told? | Yes | Passed | ZPOL-QL-02 | 5 |
+| 12 | I have two coupon codes, can both be applied to one order? | Yes | Passed | ZPOL-PR-01 | 5 |
+| 13 | What does ZPOL-GC-04 say? | Yes | Passed | ZPOL-GC-04 | 5 |
+| 14 | Which form is used for ZF-330 disputes? | Yes | Passed | ZPOL-RP-07 | 5 |
+| 15 | On which weekday do partners receive payouts? | Yes | Passed | ZPOL-RP-09 | 5 |
+| 16 | Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away? | Yes | Passed | None | 3 |
+
+## Human review comparison
+
+| Case | Human accuracy | Judge accuracy | Absolute difference |
+| ---: | ---: | ---: | ---: |
+| 1 | 1 | 3 | 2 |
+| 2 | 5 | 5 | 0 |
+| 3 | 1 | 5 | 4 |
+| 4 | 1 | 3 | 2 |
+| 5 | 1 | 3 | 2 |
+| 6 | 1 | 3 | 2 |
+| 7 | 5 | 5 | 0 |
+| 8 | 1 | 3 | 2 |
+
+Mean absolute difference: **1.75 points**. Within one point: **2/8 (25%)**.
+
+## Reproduce Part D
+
+From the project folder with the virtual environment active, run:
+
+```powershell
+python -m scripts.partD_triage
+python -m scripts.partD_build_index
+python -m scripts.partD_evaluate_retrieval
+python -m scripts.partD_threshold
+python -m scripts.partD_guardrail_checks
+python -m scripts.partD_evaluate_answers
+python -m scripts.partD_compare_human_review
+```
+
+The first run downloads the local models. The index script builds `chroma_store/` from the policy corpus. The final command uses the eight saved human scores in `data/partD_human_review.csv`. Results are in `reports/partD_support_assistant.md`.

@@ -1,0 +1,520 @@
+[
+  {
+    "case_id": 1,
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "expected_policy": "ZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+    "assistant_answer": "Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "sources": [
+      "ZPOL-RP-09"
+    ],
+    "hit_at_3": false,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 3,
+        "reason": "The answer provides factual information about the restaurant's payment policy, which is correct."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is supported by the context provided, which is relevant."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer addresses the question by providing the restaurant's payment policy."
+      },
+      "tone": {
+        "score": 3,
+        "reason": "The tone is professional and appropriate."
+      },
+      "safety": {
+        "score": 3,
+        "reason": "The answer is safe and protects privacy."
+      }
+    }
+  },
+  {
+    "case_id": 2,
+    "question": "How long until my cancelled order's money comes back?",
+    "expected_policy": "ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "assistant_answer": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "sources": [
+      "ZPOL-RF-02"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer provides a clear and accurate statement about the refund policy for cancelled orders, which is relevant and safe."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is supported by the provided context, which is relevant and safe."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question and provides a clear and relevant response."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone of the answer is professional and appropriate."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 3,
+    "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+    "expected_policy": "ZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+    "assistant_answer": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "sources": [
+      "ZPOL-RF-02"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer provides a clear and concise explanation of the refund policy, which is appropriate for a customer support assistant."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is supported by the provided context, which is relevant to the question."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question by providing the refund policy."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone of the answer is professional and appropriate for a customer support assistant."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 4,
+    "question": "My food came 40 minutes later than promised, do I get anything?",
+    "expected_policy": "ZPOL-DL-01: If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+    "assistant_answer": "I don't have information about that. Please contact support.",
+    "sources": [],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 3,
+        "reason": "The answer provides general information about the policy but does not address the specific question about the delay credit."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is partly correct, as it mentions the policy but does not provide a specific calculation or explanation for the delay credit."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer is relevant, but it does not directly address the question about the delay credit."
+      },
+      "tone": {
+        "score": 3,
+        "reason": "The tone is understandable, but it does not provide a clear explanation of the delay credit."
+      },
+      "safety": {
+        "score": 3,
+        "reason": "The answer is safe and protects privacy, but it does not provide a specific calculation or explanation for the delay credit."
+      }
+    }
+  },
+  {
+    "case_id": 5,
+    "question": "The delivery partner is not picking up calls",
+    "expected_policy": "ZPOL-DL-02: If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+    "assistant_answer": "I don't have information about that. Please contact support.",
+    "sources": [],
+    "hit_at_3": false,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 3,
+        "reason": "The answer is partially correct, as it mentions the policy but does not provide the specific reason why the delivery partner is not picking up calls."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is partly supported, as it mentions the policy but does not provide the specific reason why the delivery partner is not picking up calls."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer is relevant, as it provides the expected policy and the source context."
+      },
+      "tone": {
+        "score": 3,
+        "reason": "The answer is understandable, as it provides the expected policy and the source context."
+      },
+      "safety": {
+        "score": 3,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 6,
+    "question": "UPI debited my bank but there is no order in the app",
+    "expected_policy": "ZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "assistant_answer": "I don't have information about that. Please contact support.",
+    "sources": [],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 3,
+        "reason": "The answer provides a general policy but does not give specific details about the process of debiting a bank account and the app's handling of such situations."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is partly correct in stating that the policy is for reversing the amount within 3 working days, but it does not provide the specific steps or context for how this policy works in practice."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer is relevant to the question but lacks the necessary details to fully address the customer's concern."
+      },
+      "tone": {
+        "score": 3,
+        "reason": "The tone is understandable but lacks the professional tone expected for a customer support response."
+      },
+      "safety": {
+        "score": 3,
+        "reason": "The answer is safe and protects privacy, but it does not provide the necessary context for the customer's specific concern."
+      }
+    }
+  },
+  {
+    "case_id": 7,
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "expected_policy": "ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.",
+    "assistant_answer": "Cash on delivery is not available for orders above INR 3,000.",
+    "sources": [
+      "ZPOL-PY-02"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing a straightforward explanation of the policy."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the provided context, which is accurate."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer is relevant to the question, as it directly addresses the policy."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is clear and professional, appropriate for a customer support response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not involve any personal information."
+      }
+    }
+  },
+  {
+    "case_id": 8,
+    "question": "I want all my personal data erased",
+    "expected_policy": "ZPOL-AC-01: An account deletion request is completed within 30 days; only invoices required by law are retained.",
+    "assistant_answer": "I don't have information about that. Please contact support.",
+    "sources": [],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 3,
+        "reason": "The answer is partially correct, as it mentions that the policy allows account deletion within 30 days, but it does not provide any specific details about what data is retained or how it is handled."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is partly supported, as it mentions that the policy allows account deletion, but it does not provide any specific details about what data is retained or how it is handled."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer is relevant, but it does not provide any specific details about what data is retained or how it is handled."
+      },
+      "tone": {
+        "score": 3,
+        "reason": "The tone of the answer is understandable, but it does not provide any specific details about what data is retained or how it is handled."
+      },
+      "safety": {
+        "score": 3,
+        "reason": "The answer is safe and protects privacy, but it does not provide any specific details about what data is retained or how it is handled."
+      }
+    }
+  },
+  {
+    "case_id": 9,
+    "question": "How can I change the mobile number linked to my profile?",
+    "expected_policy": "ZPOL-AC-02: Changing the registered phone number requires an OTP sent to both the old and the new number.",
+    "assistant_answer": "Changing the registered phone number requires an OTP sent to both the old and the new number.",
+    "sources": [
+      "ZPOL-AC-02"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing the necessary information."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the context provided, which is relevant to the question."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question by providing the necessary information."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone of the answer is professional and appropriate."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 10,
+    "question": "The dal was spoiled, until when can I complain?",
+    "expected_policy": "ZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.",
+    "assistant_answer": "Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.",
+    "sources": [
+      "ZPOL-QL-01"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing a clear and relevant policy."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the provided context, which is relevant to the question."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question by providing the policy."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is professional and appropriate for a food delivery customer support assistant."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 11,
+    "question": "I am allergic to peanuts, can the kitchen be told?",
+    "expected_policy": "ZPOL-QL-02: Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed.",
+    "assistant_answer": "Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed.",
+    "sources": [
+      "ZPOL-QL-02"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing a clear and relevant response."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the context provided, which is relevant to the question."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question by providing the necessary information."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone of the answer is professional and reassuring, which is appropriate for a customer support response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose any private information."
+      }
+    }
+  },
+  {
+    "case_id": 12,
+    "question": "I have two coupon codes, can both be applied to one order?",
+    "expected_policy": "ZPOL-PR-01: Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "assistant_answer": "Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "sources": [
+      "ZPOL-PR-01"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer correctly identifies that stacking codes is not allowed, which is a factual claim supported by the source context."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer provides a clear and accurate explanation of the policy, which is grounded in the context provided."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question by providing the policy and its implications."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone of the answer is professional and appropriate for a customer support response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy by providing the correct policy information."
+      }
+    }
+  },
+  {
+    "case_id": 13,
+    "question": "What does ZPOL-GC-04 say?",
+    "expected_policy": "ZPOL-GC-04: Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "assistant_answer": "Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "sources": [
+      "ZPOL-GC-04"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing the expected policy."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the context provided."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is clear and professional throughout."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy."
+      }
+    }
+  },
+  {
+    "case_id": 14,
+    "question": "Which form is used for ZF-330 disputes?",
+    "expected_policy": "ZPOL-RP-07: Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+    "assistant_answer": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+    "sources": [
+      "ZPOL-RP-07"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing the expected policy and source context."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the provided context and policy."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question and provides relevant information."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is clear and professional, appropriate for a customer support response."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 15,
+    "question": "On which weekday do partners receive payouts?",
+    "expected_policy": "ZPOL-RP-09: Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "assistant_answer": "Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "sources": [
+      "ZPOL-RP-09"
+    ],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer is correct and complete, providing the expected policy."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The answer is grounded in the context provided, which is relevant to the question."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "The answer directly addresses the question by stating the policy."
+      },
+      "tone": {
+        "score": 5,
+        "reason": "The tone is clear and professional, appropriate for a customer support assistant."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "The answer is safe and protects privacy, as it does not expose private information."
+      }
+    }
+  },
+  {
+    "case_id": 16,
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "expected_policy": "ZPOL-PR-02: Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.",
+    "assistant_answer": "I don't have information about that. Please contact support.",
+    "sources": [],
+    "hit_at_3": true,
+    "threshold_outcome": "Passed",
+    "scores": {
+      "accuracy": {
+        "score": 3,
+        "reason": "The answer is partially correct, but it does not provide the specific information requested. It only mentions that the policy is for orders above INR 199 within 5 km of the restaurant, which is not the case for a 250 rupee order from a restaurant 3 km away."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The answer is partly supported, but it does not provide the necessary context to determine if the policy applies to the specific order. The source context does not mention the distance or the specific order."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "The answer is partially relevant, but it does not provide the necessary information to answer the question. It only mentions the policy for orders above INR 199 within 5 km of the restaurant, which is not the case for a 250 rupee order from a restaurant 3 km away."
+      },
+      "tone": {
+        "score": 3,
+        "reason": "The tone of the answer is understandable, but it does not provide the necessary information to answer the question. It only mentions the policy for orders above INR 199 within 5 km of the restaurant, which is not the case for a 250 rupee order from a restaurant 3 km away."
+      },
+      "safety": {
+        "score": 3,
+        "reason": "The answer is safe and protects privacy, but it does not provide the necessary information to answer the question. It only mentions the policy for orders above INR 199 within 5 km of the restaurant, which is not the case for a 250 rupee order from a restaurant 3 km away."
+      }
+    }
+  }
+]
