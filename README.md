@@ -83,3 +83,29 @@ python -m scripts.partB_neural_challenger
 ```
 
 The script trains the neural challenger on CPU, checks the saved weights, and compares it with XGBoost. It writes `reports/partB_neural_challenger.md` and `models/cancel_mlp.pt`.
+
+## Reproduce Part C
+
+After running Part A, run:
+
+```powershell
+python -m scripts.partC_customer_intelligence
+```
+
+The item-based recommender achieved a held-out rating RMSE of 1.0055.
+
+## Reproduce Part D
+
+From the project folder with the virtual environment active, run:
+
+```powershell
+python -m scripts.partD_triage
+python -m scripts.partD_build_index
+python -m scripts.partD_evaluate_retrieval
+python -m scripts.partD_threshold
+python -m scripts.partD_guardrail_checks
+python -m scripts.partD_evaluate_answers
+python -m scripts.partD_compare_human_review
+```
+
+The first run downloads the local models. The index script rebuilds `chroma_store/`. The final command uses the eight saved scores in `data/partD_human_review.csv`. Results are written to `reports/partD_support_assistant.md`.
