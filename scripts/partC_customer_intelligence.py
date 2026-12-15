@@ -236,7 +236,7 @@ def main():
             f"{name}: flagged={flagged.sum()}, true positives={true_positives}, "
             f"precision={precision:.4f}, recall={recall:.4f}, F1={f1:.4f}"
         )
-        report.extend([
+    report.extend([
         "",
         "### Isolation Forest contamination sensitivity",
         "",

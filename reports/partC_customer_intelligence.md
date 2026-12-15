@@ -49,17 +49,7 @@ We used all 11,960 cleaned orders and filled missing numeric inputs with their m
 | Method | Orders flagged | True positives | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Z-score | 120 | 120 | 1.0000 | 1.0000 | 1.0000 |
-
-### Isolation Forest contamination sensitivity
-
-| Contamination | Orders flagged | True positives | Precision | Recall | F1 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
 | IQR rule | 156 | 120 | 0.7692 | 1.0000 | 0.8696 |
-
-### Isolation Forest contamination sensitivity
-
-| Contamination | Orders flagged | True positives | Precision | Recall | F1 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
 | Isolation Forest | 120 | 117 | 0.9750 | 0.9750 | 0.9750 |
 
 ### Isolation Forest contamination sensitivity
@@ -110,13 +100,3 @@ For these lists, we refitted on all ratings and excluded every restaurant each u
 | 3 | 3 | 12 | 4.000000 |
 | 3 | 4 | 13 | 4.000000 |
 | 3 | 5 | 14 | 4.000000 |
-
-## Reproduce Part C
-
-After running Part A, run this from the project folder with the virtual environment active:
-
-```powershell
-python -m scripts.partC_customer_intelligence
-```
-
-The script writes `reports/partC_customer_intelligence.md` with customer segments, PCA results, anomaly detection comparisons, and top-five restaurant recommendations. The item-based recommender achieved a held-out rating RMSE of 1.0055.

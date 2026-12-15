@@ -36,23 +36,23 @@ The training design matrix has rank **30** across **30** columns, including the 
 
 | Neighbours (k) | Mean CV RMSE (min) |
 | ---: | ---: |
-| 3 | 8.4376 |
-| 5 | 7.9595 |
-| 7 | 7.7978 |
-| 9 | 7.7295 |
-| 11 | 7.6840 |
-| 13 | 7.6794 |
-| 15 | 7.6770 |
-| 17 | 7.6798 |
-| 19 | 7.6955 |
-| 21 | 7.7002 |
-| 23 | 7.7166 |
-| 25 | 7.7312 |
-| 27 | 7.7436 |
-| 29 | 7.7675 |
-| 31 | 7.7783 |
+| 3 | 8.5210 |
+| 5 | 8.1153 |
+| 7 | 7.9307 |
+| 9 | 7.8567 |
+| 11 | 7.8244 |
+| 13 | 7.8098 |
+| 15 | 7.8103 |
+| 17 | 7.8101 |
+| 19 | 7.8223 |
+| 21 | 7.8323 |
+| 23 | 7.8560 |
+| 25 | 7.8725 |
+| 27 | 7.8859 |
+| 29 | 7.8948 |
+| 31 | 7.9230 |
 
-The lowest mean cross-validation RMSE was **7.6770 minutes** at **k = 15**.
+The lowest mean cross-validation RMSE was **7.8098 minutes** at **k = 13**.
 
 ## Three largest linear coefficients
 
@@ -60,9 +60,9 @@ Coefficients are ranked by absolute size in the fitted feature matrix.
 
 | Feature | Fitted coefficient (min) | Interpretation |
 | --- | ---: | --- |
-| `weather_heavy_rain` | +14.0068 | +14.01 minutes versus `clear`. |
-| `distance_km` | +11.0980 | +4.09 minutes per one-unit increase. |
-| `weather_rain` | +5.9079 | +5.91 minutes versus `clear`. |
+| `weather_heavy_rain` | +14.2467 | +14.25 minutes versus `clear`. |
+| `distance_km` | +11.1572 | +4.07 minutes per one-unit increase. |
+| `weather_rain` | +6.0898 | +6.09 minutes versus `clear`. |
 
 ## Regularization grid search
 
@@ -70,37 +70,37 @@ We tuned `alpha` using five-fold cross-validation on the training set. ElasticNe
 
 | Model | Alpha | Mean CV RMSE (min) | Selected |
 | --- | ---: | ---: | --- |
-| Ridge | 0.0001 | 5.9965 |  |
-| Ridge | 0.000562341 | 5.9965 |  |
-| Ridge | 0.00316228 | 5.9965 |  |
-| Ridge | 0.0177828 | 5.9965 |  |
-| Ridge | 0.1 | 5.9965 |  |
-| Ridge | 0.562341 | 5.9965 |  |
-| Ridge | 3.16228 | 5.9964 | Yes |
-| Ridge | 17.7828 | 5.9988 |  |
-| Ridge | 100 | 6.0510 |  |
-| Lasso | 0.0001 | 5.9964 |  |
-| Lasso | 0.000562341 | 5.9961 |  |
-| Lasso | 0.00316228 | 5.9943 |  |
-| Lasso | 0.0177828 | 5.9915 | Yes |
-| Lasso | 0.1 | 6.0333 |  |
-| Lasso | 0.562341 | 6.6019 |  |
-| Lasso | 3.16228 | 8.6740 |  |
-| Lasso | 17.7828 | 14.5551 |  |
-| Lasso | 100 | 14.5551 |  |
-| ElasticNet | 0.0001 | 5.9964 |  |
-| ElasticNet | 0.000562341 | 5.9962 | Yes |
-| ElasticNet | 0.00316228 | 5.9968 |  |
-| ElasticNet | 0.0177828 | 6.0287 |  |
-| ElasticNet | 0.1 | 6.2890 |  |
-| ElasticNet | 0.562341 | 7.1494 |  |
-| ElasticNet | 3.16228 | 10.7367 |  |
-| ElasticNet | 17.7828 | 14.3592 |  |
-| ElasticNet | 100 | 14.5551 |  |
+| Ridge | 0.0001 | 5.9955 |  |
+| Ridge | 0.000562341 | 5.9955 |  |
+| Ridge | 0.00316228 | 5.9955 |  |
+| Ridge | 0.0177828 | 5.9955 |  |
+| Ridge | 0.1 | 5.9955 |  |
+| Ridge | 0.562341 | 5.9955 | Yes |
+| Ridge | 3.16228 | 5.9956 |  |
+| Ridge | 17.7828 | 5.9998 |  |
+| Ridge | 100 | 6.0734 |  |
+| Lasso | 0.0001 | 5.9955 |  |
+| Lasso | 0.000562341 | 5.9952 |  |
+| Lasso | 0.00316228 | 5.9941 |  |
+| Lasso | 0.0177828 | 5.9935 | Yes |
+| Lasso | 0.1 | 6.0295 |  |
+| Lasso | 0.562341 | 6.6176 |  |
+| Lasso | 3.16228 | 8.6888 |  |
+| Lasso | 17.7828 | 14.6192 |  |
+| Lasso | 100 | 14.6192 |  |
+| ElasticNet | 0.0001 | 5.9955 |  |
+| ElasticNet | 0.000562341 | 5.9953 | Yes |
+| ElasticNet | 0.00316228 | 5.9961 |  |
+| ElasticNet | 0.0177828 | 6.0300 |  |
+| ElasticNet | 0.1 | 6.2948 |  |
+| ElasticNet | 0.562341 | 7.1701 |  |
+| ElasticNet | 3.16228 | 10.7901 |  |
+| ElasticNet | 17.7828 | 14.4161 |  |
+| ElasticNet | 100 | 14.6192 |  |
 
-Lasso set **11** coefficients to exactly zero.
+Lasso set **10** coefficients to exactly zero.
 
-Zeroed features: `numeric__items`, `numeric__hour_sin`, `numeric__hour_cos`, `categorical__city_Delhi`, `categorical__city_Mumbai`, `categorical__city_Pune`, `categorical__payment_mode_cod`, `categorical__payment_mode_wallet`, `categorical__cuisine_North Indian`, `categorical__cuisine_Pizza`, `categorical__distance_band_medium`.
+Zeroed features: `numeric__items`, `numeric__hour_sin`, `numeric__hour_cos`, `numeric__rating`, `categorical__city_Mumbai`, `categorical__city_Pune`, `categorical__payment_mode_cod`, `categorical__cuisine_North Indian`, `categorical__cuisine_Pizza`, `categorical__distance_band_medium`.
 
 Lasso's L1 penalty can bring coefficients exactly to zero. Ridge's L2 penalty generally shrinks coefficients toward zero without setting them to zero. A zeroed category coefficient contributes the same amount as its reference category, holding other inputs fixed.
 
@@ -110,20 +110,20 @@ The training set was split into 7654 fitting orders and 1914 validation orders u
 
 | Out-of-bag R² | Validation R² | Validation RMSE (min) |
 | ---: | ---: | ---: |
-| 0.8142 | 0.8097 | 6.2409 |
+| 0.8139 | 0.8101 | 6.2354 |
 
 | Method | Rank | Feature | Importance |
 | --- | ---: | --- | ---: |
-| Impurity decrease | 1 | `numeric__distance_km` | 0.7071 |
-| Impurity decrease | 2 | `numeric__avg_prep_min` | 0.1327 |
+| Impurity decrease | 1 | `numeric__distance_km` | 0.7062 |
+| Impurity decrease | 2 | `numeric__avg_prep_min` | 0.1328 |
 | Impurity decrease | 3 | `numeric__distance_in_rain` | 0.0600 |
 | Impurity decrease | 4 | `numeric__peak_hour` | 0.0264 |
-| Impurity decrease | 5 | `categorical__weather_clear` | 0.0173 |
-| Permutation (increase in validation RMSE) | 1 | `numeric__distance_km` | 9.6644 |
-| Permutation (increase in validation RMSE) | 2 | `numeric__avg_prep_min` | 2.7920 |
-| Permutation (increase in validation RMSE) | 3 | `numeric__distance_in_rain` | 1.3476 |
-| Permutation (increase in validation RMSE) | 4 | `numeric__peak_hour` | 0.7520 |
-| Permutation (increase in validation RMSE) | 5 | `categorical__weather_clear` | 0.3616 |
+| Impurity decrease | 5 | `categorical__weather_clear` | 0.0174 |
+| Permutation (increase in validation RMSE) | 1 | `numeric__distance_km` | 9.6447 |
+| Permutation (increase in validation RMSE) | 2 | `numeric__avg_prep_min` | 2.7926 |
+| Permutation (increase in validation RMSE) | 3 | `numeric__distance_in_rain` | 1.3366 |
+| Permutation (increase in validation RMSE) | 4 | `numeric__peak_hour` | 0.7563 |
+| Permutation (increase in validation RMSE) | 5 | `categorical__weather_clear` | 0.3727 |
 
 The rankings can differ because impurity importance rewards useful training splits, while permutation importance measures how much validation error changes when a feature is shuffled.
 
@@ -133,13 +133,13 @@ The preprocessor was fitted on the 80% fitting set and applied to the same 20% v
 
 | Best iteration (zero-based) | Trees used for prediction | Validation RMSE (min) |
 | ---: | ---: | ---: |
-| 205 | 206 | 6.0468 |
+| 206 | 207 | 6.0395 |
 
 ## XGBoost randomized search
 
 We sampled 20 configurations with seed 42 and scored each on the same five training folds. Each configuration used a fixed number of boosting rounds.
 
-Best mean CV RMSE: **6.0587 minutes**.
+Best mean CV RMSE: **6.0758 minutes**.
 
 | Parameter | Selected value |
 | --- | ---: |
@@ -156,13 +156,13 @@ Each tuned family advanced its lowest-CV-RMSE configuration. We compared those c
 
 | Candidate | Mean CV RMSE (min) | Validation RMSE (min) |
 | --- | ---: | ---: |
-| Linear regression | 5.9965 | 6.0240 |
-| Random forest | 6.2748 | 6.2409 |
-| KNN | 7.6770 | 7.6213 |
-| Ridge | 5.9964 | 6.0225 |
-| Lasso | 5.9915 | 6.0112 |
-| ElasticNet | 5.9962 | 6.0225 |
-| XGBoost | 6.0587 | 6.0596 |
+| Linear regression | 5.9955 | 6.0243 |
+| Random forest | 6.3451 | 6.2354 |
+| KNN | 7.8098 | 7.6189 |
+| Ridge | 5.9955 | 6.0240 |
+| Lasso | 5.9935 | 6.0114 |
+| ElasticNet | 5.9953 | 6.0229 |
+| XGBoost | 6.0758 | 6.0579 |
 
 Selected model: **Lasso**.
 
@@ -179,8 +179,8 @@ Test RMSE fell by **58.58%** versus the baseline. 30% reduction target met: **Ye
 ## Saved ETA pipeline
 
 - File: `models/eta_pipeline.joblib`
-- Size: 3,616 bytes
-- SHA-256: `831244eee591a516b18fe0d14839de2bed313c3ab47e5ccf367a5a30dd6c077f`
+- Size: 3,408 bytes
+- SHA-256: `072affe8d3e412234304bd6e3184cca0ffcfcce7eb4c94ddddac221158e2a9e3`
 - The reloaded pipeline reproduced five predictions.
 - Only load joblib files from trusted sources. Loading them can execute code.
 

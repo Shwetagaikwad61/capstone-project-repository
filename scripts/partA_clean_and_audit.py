@@ -235,7 +235,7 @@ def main():
 
         raw_unique = raw.drop_duplicates()
 
-    impossible_orders = raw_unique["items"].eq(0) | raw_unique["distance_km"].lt(0)
+    impossible_orders = raw_unique["items"].eq(0) | raw_unique["distance_km"].le(0)
 
     missing_data = (
         raw_unique[["distance_km", "prep_time_min", "rider_load", "weather"]]

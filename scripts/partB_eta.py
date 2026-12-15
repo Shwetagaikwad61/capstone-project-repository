@@ -61,14 +61,16 @@ def main():
         f"| Maximum final test RMSE for a 30% reduction | {target_rmse:.4f} |",
     ]
 
-    freq_counts = train["restaurant_id"].value_counts().to_dict()
+    eta_fit, eta_val = train_test_split(train, test_size=0.20, random_state=42)
+    freq_counts = eta_fit["restaurant_id"].value_counts().to_dict()
+    
     linear_pipeline = Pipeline([
         *make_feature_steps(freq_counts, drop_first=True),
         ("model", LinearRegression()),
     ])
-    linear_pipeline.fit(train, train[target])
+    linear_pipeline.fit(eta_fit, eta_fit[target])
 
-    matrix = linear_pipeline[:-1].transform(train)
+    matrix = linear_pipeline[:-1].transform(eta_fit)
     if issparse(matrix):
         matrix = matrix.toarray()
 
@@ -117,7 +119,7 @@ def main():
         refit=False,
         error_score="raise",
     )
-    knn_search.fit(train, train[target])
+    knn_search.fit(eta_fit, eta_fit[target])
 
     best_k = knn_search.best_params_["model__n_neighbors"]
     best_knn_rmse = -knn_search.best_score_
@@ -213,7 +215,7 @@ def main():
             cv=eta_cv,
             error_score="raise",
         )
-        search.fit(train, train[target])
+        search.fit(eta_fit, eta_fit[target])
         regularized_searches[name] = search
 
         for index, (params, score) in enumerate(zip(
@@ -249,7 +251,7 @@ def main():
     print(f"Lasso zero coefficients: {len(zero_features)}")
 
 
-    eta_fit, eta_val = train_test_split(train, test_size=0.20, random_state=42)
+    
 
     forest_pipeline = Pipeline([
         *make_feature_steps(freq_counts, drop_first=False),
@@ -388,7 +390,7 @@ def main():
         refit=False,
         error_score="raise",
     )
-    xgb_search.fit(train, train[target])
+    xgb_search.fit(eta_fit, eta_fit[target])
 
     best_xgb_cv_rmse = -xgb_search.best_score_
     best_xgb_params = {
@@ -440,7 +442,7 @@ def main():
         ("Random forest", forest_pipeline),
     ):
         cv_scores = -cross_val_score(
-            pipeline, train, train[target], cv=eta_cv,
+            pipeline, eta_fit, eta_fit[target], cv=eta_cv,
             scoring="neg_root_mean_squared_error", error_score="raise",
         )
         fitted = clone(pipeline).fit(eta_fit, eta_fit[target])
@@ -510,7 +512,9 @@ def main():
         f"validation RMSE={winner_row['val_rmse']:.4f} minutes"
     )
 
-    final_model = clone(winner_pipeline).fit(train, train[target])
+    final_freq_counts = train["restaurant_id"].value_counts().to_dict()
+    final_model = clone(winner_pipeline).set_params(build_features__kw_args={"freq_counts": final_freq_counts})
+    final_model.fit(train, train[target])
     test_predictions = final_model.predict(test)
 
     final_row = {

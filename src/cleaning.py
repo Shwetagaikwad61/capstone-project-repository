@@ -1,6 +1,5 @@
 ﻿import pandas as pd
 
-
 MISSING_COLUMNS = ["distance_km", "prep_time_min", "rider_load", "weather"]
 
 
@@ -46,7 +45,7 @@ def clean_orders(
 
     valid_items = cleaned["items"].ne(0)
     distance = cleaned["distance_km"]
-    valid_distance = distance.isna() | distance.ge(0)
+    valid_distance = distance.isna() | distance.gt(0)
     cleaned = cleaned.loc[valid_items & valid_distance].copy()
     record_step("4. Remove impossible orders", cleaned)
 
