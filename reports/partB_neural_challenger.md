@@ -41,10 +41,6 @@ The neural cutoff was **0.64**. Its validation cost was **INR 5775.86 per 1,000 
 | Model | Threshold | Test AP | Precision | Recall | Cost (INR per 1,000) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Stage 2 weighted XGBoost | 0.63 | 0.2421 | 0.2022 | 0.4586 | 6045.15 |
-
-## Serving recommendation
-
-I would serve weighted XGBoost. It ranked risky orders better, with test average precision of 0.2421 versus 0.2288 for the neural network. The network caught slightly more cancellations at its chosen cutoff, while XGBoost had slightly higher precision. Both cost INR 6,045.15 per 1,000 test orders under the assignment's cost model. XGBoost also has SHAP explanations that the operations team can use to understand individual flags.
 | Neural network | 0.64 | 0.2288 | 0.1958 | 0.4777 | 6045.15 |
 
 ## Serving recommendation

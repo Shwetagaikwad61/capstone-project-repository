@@ -85,9 +85,10 @@ def main():
         "",
         "## Feature availability and leakage register",
         "",
-        "The ETA is shown when the customer places the order. Restaurant "
-        "frequencies are computed once from the training set using order counts "
-        "only. The pipeline carries those counts into validation and prediction.",
+        "The ETA is shown when the customer places the order. During tuning and "
+        "validation, restaurant frequencies use order counts from the 80% fitting "
+        "subset. After model selection, the saved pipeline uses counts "
+        "recalculated from all training orders.",
         "",
         "| Raw column | How the ETA model handles it |",
         "| --- | --- |",
@@ -196,8 +197,8 @@ def main():
         "",
         "## Regularization grid search",
         "",
-        "We tuned `alpha` using five-fold cross-validation on the training set. "
-        "ElasticNet used a fixed `l1_ratio` of 0.5.",
+        "We tuned `alpha` using five-fold cross-validation within the 80% fitting "
+        "subset. ElasticNet used a fixed `l1_ratio` of 0.5.",
         "",
         "| Model | Alpha | Mean CV RMSE (min) | Selected |",
         "| --- | ---: | ---: | --- |",
@@ -493,9 +494,10 @@ def main():
         "",
         "## Final configuration selection",
         "",
-        "Each tuned family advanced its lowest-CV-RMSE configuration. We compared "
-        "those candidates with linear regression and random forest on the shared "
-        "80/20 validation split.",
+        "Five-fold cross-validation ran within the 80% fitting subset. Each tuned "
+        "family advanced its lowest-CV-RMSE configuration. We compared the "
+        "finalists with linear regression and random forest on the held-out 20%. "
+        "We refitted the winner on all training orders.",
         "",
         "| Candidate | Mean CV RMSE (min) | Validation RMSE (min) |",
         "| --- | ---: | ---: |",

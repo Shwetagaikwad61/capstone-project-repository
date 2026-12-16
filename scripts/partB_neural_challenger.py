@@ -235,7 +235,7 @@ def main():
             f"cost=INR {result['cost']:.2f} per 1,000 orders"
         )
 
-        report.extend([
+    report.extend([
         "",
         "## Serving recommendation",
         "",
