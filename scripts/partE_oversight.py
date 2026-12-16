@@ -95,7 +95,12 @@ def main():
         f"The estimated total cost is **INR {total_cost:,.2f} per 1,000 orders** "
         "under the Part B assumptions. Both follow-up bands use the INR 15 "
         "false-flag cost. Staffing costs would need a separate estimate.",
-        "",
+        "", 
+        "The 5% review capacity was a planning assumption used to choose "
+        "the cutoff on out-of-fold training predictions. On the held-out "
+        f"test set, {int((scores >= upper).sum())} of {len(test):,} orders "
+        f"({(scores >= upper).mean():.2%}) would go to an agent. Staff should "
+        "review expected demand before using this policy.",
         "The agent checks the order details and decides whether to contact "
         "the customer. The score alone triggers no cancellation.",
     ])

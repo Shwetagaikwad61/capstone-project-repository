@@ -103,4 +103,5 @@ The first cutoff is the saved Part B threshold of **0.63**. The second cutoff is
 
 The estimated total cost is **INR 6,045.15 per 1,000 orders** under the Part B assumptions. Both follow-up bands use the INR 15 false-flag cost. Staffing costs would need a separate estimate.
 
+The 5% review capacity was a planning assumption used to choose the cutoff on out-of-fold training predictions. On the held-out test set, 132 of 2,392 orders (5.52%) would go to an agent. Staff should review expected demand before using this policy.
 The agent checks the order details and decides whether to contact the customer. The score alone triggers no cancellation.
