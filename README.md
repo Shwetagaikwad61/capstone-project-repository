@@ -109,3 +109,53 @@ python -m scripts.partD_compare_human_review
 ```
 
 The first run downloads the local models. The index script rebuilds `chroma_store/`. The final command uses the eight saved scores in `data/partD_human_review.csv`. Results are written to `reports/partD_support_assistant.md`.
+
+## Reproduce Part E
+
+Run these commands from the repository root with the virtual environment
+active, after reproducing Parts A–D:
+
+```powershell
+$env:PYTHONPATH = "."
+python -m mlops.monitoring
+python tests/api_checks.py
+python -m mlops.pipeline_gates
+python -m mlops.pipeline_gates --simulate-failure
+python -m scripts.partE_monitoring_check
+python -m mlops.drift
+python -m scripts.partE_fairness
+python -m scripts.partE_oversight
+```
+
+| Check | Expected result |
+| --- | --- |
+| ETA monitoring reference | 91.68% of test predictions are within 10 minutes. |
+| API verification | Predictions match offline results on five orders. The invalid order returns 422, and the injection is refused. |
+| Release gates | The normal run exits with code 0. The deliberate failure names `numeric__items` and exits with code 1. |
+| Prediction monitoring | 200 requests complete and the script records P50, P95 and P99. Latency varies by machine. |
+| Drift | Original distance PSI is 0.0031. Shifted distance PSI is 4.8939, with 598 of 2,392 heavy-rain orders. |
+| Fairness | The city selection ratio is 0.710 and is flagged for review. |
+| Human oversight | Human review starts at 0.77. Estimated cost is INR 6,045.15 per 1,000 orders. |
+
+### Run the API locally
+
+```powershell
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `/docs` in the local API to try the endpoints. `/health` returns
+`{"status":"ok"}`. The support implementation uses local Qwen2.5-0.5B-Instruct,
+all-MiniLM-L6-v2 embeddings, and a MiniLM cross-encoder. Build the Chroma index
+using the Part D command before testing policy answers.
+
+The project includes a Dockerfile. Docker was unavailable on the verification
+machine, so the API health check was run locally with Uvicorn.
+
+### Repository layout
+
+- `src/` contains shared preprocessing and feature engineering.
+- `scripts/` reproduces analyses, evaluations and reports.
+- `app/` and `guardrails/` contain the API and support assistant.
+- `mlops/` contains release gates, monitoring and drift checks.
+- `models/` contains the saved pipelines and thresholds.
+- `reports/` and `docs/` contain evaluation results, model cards and verification evidence.
