@@ -248,6 +248,16 @@ The local judge graded all 16 golden questions. It saw the expected policy and t
 
 Mean absolute difference: **1.75 points**. Within one point: **2/8 (25%)**.
 
+### Saved policy outcomes
+
+This check compares the returned policy ID against the expected ID. The judge scores above measure the answer on a separate rubric.
+
+| Outcome | Questions | Share |
+| --- | ---: | ---: |
+| Expected policy returned | 9 | 56.25% |
+| Wrong policy returned | 2 | 12.50% |
+| Refused | 5 | 31.25% |
+
 ## Reproduce Part D
 
 From the project folder with the virtual environment active, run:

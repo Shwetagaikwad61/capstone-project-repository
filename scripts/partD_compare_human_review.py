@@ -51,6 +51,47 @@ def main():
         f"Within one point: **{within_one}/{len(differences)} ({share:.0%})**."
     )
     lines.extend(["", summary])
+    golden_path = Path("data/golden_set.json")
+    golden = json.loads(golden_path.read_text(encoding="utf-8"))
+    expected_by_question = {
+        row["question"]: row["expected_doc_id"] for row in golden
+    }
+    judged_questions = {row["question"] for row in judgments}
+    if len(judgments) != len(expected_by_question) or judged_questions != set(expected_by_question):
+        raise ValueError("Saved judgments must cover every golden question exactly once.")
+
+    outcomes = {
+        "Expected policy returned": 0,
+        "Wrong policy returned": 0,
+        "Refused": 0,
+    }
+
+    for row in judgments:
+        expected = expected_by_question[row["question"]]
+        sources = row["sources"]
+
+        if not sources:
+            outcomes["Refused"] += 1
+        elif sources == [expected]:
+            outcomes["Expected policy returned"] += 1
+        else:
+            outcomes["Wrong policy returned"] += 1
+
+    total = len(judgments)
+    lines.extend([
+        "",
+        "### Saved policy outcomes",
+        "",
+        "This check compares the returned policy ID against the expected ID. "
+        "The judge scores above measure the answer on a separate rubric.",
+        "",
+        "| Outcome | Questions | Share |",
+        "| --- | ---: | ---: |",
+    ])
+
+    for outcome, count in outcomes.items():
+        lines.append(f"| {outcome} | {count} | {count / total:.2%} |")
+        print(f"{outcome}: {count}/{total} ({count / total:.2%})")
 
     report_path = Path("reports/partD_support_assistant.md")
     report = report_path.read_text(encoding="utf-8")
