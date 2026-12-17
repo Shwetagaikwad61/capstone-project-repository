@@ -45,4 +45,4 @@ The neural cutoff was **0.64**. Its validation cost was **INR 5775.86 per 1,000 
 
 ## Serving recommendation
 
-I would serve weighted XGBoost. It ranked risky orders better, with test average precision of 0.2421 versus 0.2288 for the neural network. The network caught slightly more cancellations at its chosen cutoff, while XGBoost had slightly higher precision. Both cost INR 6,045.15 per 1,000 test orders under the assignment's cost model. XGBoost also has SHAP explanations that the operations team can use to understand individual flags.
+I recommend retaining weighted XGBoost, selected in Stage 2 using training cross-validation, with SHAP explanations for operations staff. Its test average precision is 0.2421, compared with 0.2288 for the neural network. XGBoost precision and recall are 20.22% and 45.86%; the network achieves 19.58% and 47.77%. Estimated operating costs are INR 6,045.15 and INR 6,045.15 per 1,000 test orders, respectively. Both thresholds were chosen without test labels. These test results describe the fixed models; they do not trigger further tuning. The neural network remains a challenger for further validation.

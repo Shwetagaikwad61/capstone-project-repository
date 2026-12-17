@@ -217,12 +217,16 @@ def main():
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ])
 
+    
+    comparison = {}
+
     for name, probabilities, threshold in (
         ("Stage 2 weighted XGBoost", stage2_probabilities, stage2_threshold),
         ("Neural network", neural_probabilities, neural_threshold),
     ):
         test_ap = average_precision_score(y_test, probabilities)
         result = cancellation_metrics(y_test, probabilities, threshold)
+        comparison[name] = {"ap": test_ap, **result}
 
         report.append(
             f"| {name} | {threshold:.2f} | {test_ap:.4f} | "
@@ -235,19 +239,31 @@ def main():
             f"cost=INR {result['cost']:.2f} per 1,000 orders"
         )
 
+    xgb_metrics = comparison["Stage 2 weighted XGBoost"]
+    neural_metrics = comparison["Neural network"]
+
+    recommendation = (
+        "I recommend retaining weighted XGBoost, selected in Stage 2 using "
+        "training cross-validation, with SHAP explanations for operations staff. "
+        f"Its test average precision is {xgb_metrics['ap']:.4f}, compared with "
+        f"{neural_metrics['ap']:.4f} for the neural network. "
+        f"XGBoost precision and recall are {xgb_metrics['precision']:.2%} and "
+        f"{xgb_metrics['recall']:.2%}; the network achieves "
+        f"{neural_metrics['precision']:.2%} and {neural_metrics['recall']:.2%}. "
+        f"Estimated operating costs are INR {xgb_metrics['cost']:,.2f} and "
+        f"INR {neural_metrics['cost']:,.2f} per 1,000 test orders, respectively. "
+        "Both thresholds were chosen without test labels. These test results "
+        "describe the fixed models; they do not trigger further tuning. "
+        "The neural network remains a challenger for further validation."
+    )
+
     report.extend([
         "",
         "## Serving recommendation",
         "",
-        "I would serve weighted XGBoost. It ranked risky orders better, with "
-        "test average precision of 0.2421 versus 0.2288 for the neural network. "
-        "The network caught slightly more cancellations at its chosen cutoff, "
-        "while XGBoost had slightly higher precision. Both cost INR 6,045.15 "
-        "per 1,000 test orders under the assignment's cost model. XGBoost also "
-        "has SHAP explanations that the operations team can use to understand "
-        "individual flags.",
+        recommendation,
     ])
-        
+
     report_path = Path("reports/partB_neural_challenger.md")
     report_path.parent.mkdir(exist_ok=True)
     report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
@@ -255,6 +271,8 @@ def main():
     print(stop_message)
     print(f"Best validation AP: {best_ap:.4f} at epoch {best_epoch}")
     print("Checkpoint reload passed: validation logits matched within 1e-6.")
+    print("Serving recommendation generated from computed metrics.")
+
 
 if __name__ == "__main__":
     main()
