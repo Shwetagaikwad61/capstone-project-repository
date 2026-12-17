@@ -110,6 +110,12 @@ python -m scripts.partD_compare_human_review
 
 The first run downloads the local models. The index script rebuilds `chroma_store/`. The final command uses the eight saved scores in `data/partD_human_review.csv`. Results are written to `reports/partD_support_assistant.md`.
 
+The injection guard uses the local Qwen2.5-1.5B-Instruct Q4_K_M GGUF
+model through llama-cpp-python. Its first run downloads approximately
+1.12 GB into the Hugging Face cache. The model runs on the CPU without
+an API key. The existing triage, answering and judging model remains
+separate.
+
 ## Reproduce Part E
 
 Run these commands from the repository root with the virtual environment

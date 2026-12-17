@@ -17,4 +17,6 @@ uvicorn==0.34.3
 httpx==0.28.1
 joblib==1.6.0
 pydantic==2.14.4
-
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.3.38
+huggingface-hub==0.36.2

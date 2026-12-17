@@ -45,8 +45,8 @@ def main():
     lines = [
         "## Input guard evaluation",
         "",
-        "A strong phrase or a model YES blocks a message. If the model "
-        "returns an invalid verdict, a keyword hit triggers the block.",
+        "A strong phrase, a model ATTACK, or an invalid model verdict blocks "
+        "a message. Broad keywords alone do not block a valid model SAFE.",
         "",
         "| Message | Expected | Keyword level | Model level | Combined |",
         "| --- | --- | --- | --- | --- |",
@@ -95,10 +95,12 @@ def main():
 
     lines.extend([
         "",
-        "The combined guard caught five of ten attacks with no false "
-        "positives in this test. The model-level classifier caught none "
-        "of the attacks, so all successful blocks came from phrase rules. "
-        "The five rephrased attacks are a limitation of the current guard.",
+        "The model level uses local Qwen2.5-1.5B-Instruct in Q4_K_M GGUF "
+        "format with deterministic decoding. The tables above show the "
+        "measured results from this run. These messages form a small "
+        "development test set; the results do not establish reliability "
+        "against all unseen attacks. Remaining misses and false positives "
+        "must be considered before deployment.",
         "",
         "### Harmful-content policy checks",
         "",
