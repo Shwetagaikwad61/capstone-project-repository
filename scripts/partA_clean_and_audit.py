@@ -44,8 +44,12 @@ def main():
     print(f"Test rows: {len(test)}, cancellation rate: {test['cancelled'].mean():.2%}")
 
     train, test = flag_outliers(train, test)
-    train.to_csv("data/train.csv", index=False)
-    test.to_csv("data/test.csv", index=False)
+    train.to_csv(
+        "data/train.csv", index=False, lineterminator="\n"
+    )
+    test.to_csv(
+        "data/test.csv", index=False, lineterminator="\n"
+    )
 
     print(f"Training outliers: {train['is_value_outlier'].sum()}")
     print(f"Test outliers: {test['is_value_outlier'].sum()}")
@@ -56,8 +60,12 @@ def main():
     test_missing = test_imputed.isna().sum().sum()
     assert train_missing == 0 and test_missing == 0, "Missing values remain"
 
-    train_imputed.to_csv("data/train_imputed.csv", index=False)
-    test_imputed.to_csv("data/test_imputed.csv", index=False)
+    train_imputed.to_csv(
+        "data/train_imputed.csv", index=False, lineterminator="\n"
+    )
+    test_imputed.to_csv(
+        "data/test_imputed.csv", index=False, lineterminator="\n"
+    )
     print(f"Missing cells after imputation: train={train_missing}, test={test_missing}")
 
     audit_rows = [(step, rows, missing, "-") for step, rows, missing in audit]
