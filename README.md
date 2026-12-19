@@ -1,6 +1,36 @@
 # Zomato Order Intelligence Platform
 
-This capstone uses synthetic food-delivery data. Part A cleans the raw orders, creates repeatable training and test splits, and audits delivery times and cancellations.
+This capstone uses synthetic food-delivery data to study decisions across an order's lifecycle. Part A cleans and audits the data. Part B estimates delivery time and cancellation risk. Part C segments customers, detects unusual orders, and recommends restaurants. Part D routes support tickets and answers questions from a local policy collection with guardrails. Part E serves the saved models through FastAPI and evaluates quality gates, monitoring, drift, fairness, privacy, and human oversight.
+
+## Project results
+
+| Component | Result |
+| --- | --- |
+| Data cleaning | 12,400 raw rows became 11,960 valid orders after duplicate and impossible-order removal. |
+| Delivery-time estimate | Test RMSE: 6.1099 minutes; 58.58% below the mean-prediction baseline. |
+| Cancellation risk | Test average precision: 0.2421. At the training-selected 0.63 threshold, precision was 20.22% and recall was 45.86%. |
+| Restaurant recommendation | Held-out rating RMSE: 1.0055. |
+| Support guardrail | Combined injection detection reached 90% recall and 100% precision on its small development test set. |
+
+These figures describe synthetic data and the evaluations in this repository. See the Part A–E reports for the methods, segment results, and limitations.
+
+## How the pieces connect
+
+```text
+Synthetic data generator
+        |
+        v
+Part A: clean, audit, and split data
+        |
+        +--> Part B: ETA and cancellation models --> FastAPI predictions
+        |
+        +--> Part C: segments, anomalies, recommendations
+
+Help-centre policies --> retrieval index --> support answers --> guardrails
+
+Part E: quality gates, monitoring, drift checks, fairness review,
+privacy decisions, model cards, and human oversight
+```
 
 ## Reproduce Part A
 
@@ -154,8 +184,7 @@ Open `/docs` in the local API to try the endpoints. `/health` returns
 all-MiniLM-L6-v2 embeddings, and a MiniLM cross-encoder. Build the Chroma index
 using the Part D command before testing policy answers.
 
-The project includes a Dockerfile. Docker was unavailable on the verification
-machine, so the API health check was run locally with Uvicorn.
+The repository includes a Dockerfile. Docker was unavailable on the verification machine, so the recorded serving alternative is local Uvicorn. The actual `/health` request returned HTTP 200; see `docs/verification_log.md`. A successful Docker build or container run has not been claimed.
 
 ### Repository layout
 
@@ -165,3 +194,11 @@ machine, so the API health check was run locally with Uvicorn.
 - `mlops/` contains release gates, monitoring and drift checks.
 - `models/` contains the saved pipelines and thresholds.
 - `reports/` and `docs/` contain evaluation results, model cards and verification evidence.
+
+## Limitations and next steps
+
+The dataset and policies are synthetic, so the measured results do not establish performance on real customers. Cancellation flags have limited precision, the support guard can miss attacks or select the wrong policy, and city-level flag rates differ. Before real use, the system would need broader evaluation, privacy review, monitoring on live outcomes, and human review of high-impact decisions.
+
+## Conclusion
+
+The repository contains a reproducible path from generated data through analysis, saved models, support functions, an API, and responsible-AI checks. The reports document both the measured results and the remaining limitations.

@@ -30,6 +30,6 @@
 | --- | --- | --- |
 | Unreliable ETA when distance is missing | RMSE was 14.27 minutes on the missing-distance subset. | Verify distance before displaying an ETA and communicate uncertainty on longer routes. |
 | Uneven cancellation flagging by city | The lowest-to-highest selection ratio was 0.710. | Review city-level errors with more labelled orders and compare intervention costs. |
-| Missed prompt injections | The combined guard caught 5 of 10 attempts. | Keep the limitation visible and test revised rules on a separate set before customer use. |
+| Missed prompt injections | The combined guard detected 9 of 10 attempts: 90% recall and 100% precision on the 20-message development test set. One attack remained undetected. | Keep the limitation visible and test on new attack and benign messages before customer use. |
 | Wrong help-centre policy | Two golden questions received the wrong policy. | Return the source ID and review wrong-policy cases before expanding use. |
 | Delivery distribution shift | The simulated shift produced significant distance and weather drift. | Investigate PSI above 0.20 and check performance once labelled outcomes are available. |
