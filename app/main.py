@@ -9,7 +9,6 @@ from fastapi import FastAPI, Request
 
 from app.schemas import OrderInput, SupportQuestion
 from mlops.monitoring import PredictionMonitor
-from fastapi.responses import FileResponse
 from app.portfolio import router
 
 
@@ -39,10 +38,6 @@ app = FastAPI(
 )
 
 app.include_router(router)
-
-@app.get("/demo", include_in_schema=False)
-def frontend_demo():
-    return FileResponse(Path("frontend/index.html"))
 
 @app.middleware("http")
 async def monitor_predictions(request: Request, call_next):
