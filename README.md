@@ -31,6 +31,17 @@ Help-centre policies --> retrieval index --> support answers --> guardrails
 Part E: quality gates, monitoring, drift checks, fairness review,
 privacy decisions, model cards, and human oversight
 ```
+## Environment setup
+
+The project uses Python 3.12. Run all commands from the repository root.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+$env:PYTHONPATH = "."
+```
+
+Install the dependencies using the command provided in Part A. 
 
 ## Reproduce Part A
 
@@ -145,6 +156,18 @@ model through llama-cpp-python. Its first run downloads approximately
 1.12 GB into the Hugging Face cache. The model runs on the CPU without
 an API key. The existing triage, answering and judging model remains
 separate.
+
+### Expected Part D results
+
+| Script | Expected result |
+| --- | --- |
+| partD_triage | Zero-shot accuracy 82%, few-shot accuracy 63%. |
+| partD_build_index | 18 policy documents indexed with 384-dimensional embeddings. |
+| partD_evaluate_retrieval | Reranked Hit Rate@3 of 87.50% and MRR of 0.8620. |
+| partD_threshold | Selected threshold 0.30 with 21/24 correct decisions. |
+| partD_guardrail_checks | Combined injection precision 100% and recall 90%. |
+| partD_evaluate_answers | All 16 golden questions evaluated. |
+| partD_compare_human_review | Mean absolute difference of 1.75 points, with 25% within one point. |
 
 ## Reproduce Part E
 
