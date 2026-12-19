@@ -1,3 +1,4 @@
+import sys
 from functools import lru_cache
 
 import torch
@@ -10,7 +11,10 @@ MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
 @lru_cache(maxsize=1)
 def load_model():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32)
+    # Keep the checkpoint's native precision on Windows to avoid expanding
+    # 16-bit weights into a second, full-size float32 allocation.
+    dtype = "auto" if sys.platform == "win32" else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=dtype)
     model.eval()
     return tokenizer, model
 

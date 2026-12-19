@@ -1,6 +1,7 @@
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
+from threading import Lock
 from time import perf_counter
 
 import joblib
@@ -9,6 +10,7 @@ from fastapi import FastAPI, Request
 
 from app.schemas import OrderInput, SupportQuestion
 from mlops.monitoring import PredictionMonitor
+
 from app.portfolio import router
 
 
@@ -38,6 +40,10 @@ app = FastAPI(
 )
 
 app.include_router(router)
+
+# Cached loaders can still create duplicate models on concurrent first requests.
+_support_lock = Lock()
+
 
 @app.middleware("http")
 async def monitor_predictions(request: Request, call_next):
@@ -142,9 +148,26 @@ def ask_support(payload: SupportQuestion):
             "guardrails": {"policy_index_available": False},
         }
 
-    from app.support import answer
+    with _support_lock:
+        try:
+            from app.support import answer
 
-    return answer(payload.question)
+            return answer(payload.question)
+        except (OSError, MemoryError) as exc:
+            if isinstance(exc, OSError) and not (
+                getattr(exc, "winerror", None) == 1455
+                or "os error 1455" in str(exc).lower()
+            ):
+                raise
+            # Keep the chat response contract without bypassing the guardrails.
+            return {
+                "answer": "AI support is temporarily out of memory. Close unused apps and retry.",
+                "refused": True,
+                "sources": [],
+                "similarity": None,
+                "threshold_passed": None,
+                "guardrails": {"model_available": False, "reason": "low_memory"},
+            }
 
 
 @app.get("/metrics")
