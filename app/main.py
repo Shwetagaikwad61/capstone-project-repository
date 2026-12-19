@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 
 from app.schemas import OrderInput, SupportQuestion
 from mlops.monitoring import PredictionMonitor
+from fastapi.responses import FileResponse
 
 
 @asynccontextmanager
@@ -36,6 +37,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+@app.get("/demo", include_in_schema=False)
+def frontend_demo():
+    return FileResponse(Path("frontend/index.html"))
 
 @app.middleware("http")
 async def monitor_predictions(request: Request, call_next):
