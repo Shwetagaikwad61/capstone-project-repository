@@ -10,6 +10,7 @@ from fastapi import FastAPI, Request
 from app.schemas import OrderInput, SupportQuestion
 from mlops.monitoring import PredictionMonitor
 from fastapi.responses import FileResponse
+from app.portfolio import router
 
 
 @asynccontextmanager
@@ -36,6 +37,8 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+app.include_router(router)
 
 @app.get("/demo", include_in_schema=False)
 def frontend_demo():
